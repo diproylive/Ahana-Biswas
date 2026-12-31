@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" class="before-midnight">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070411" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>For Ahana Biswas (Chiku) — A Question Written in the Stars</title>
+  <meta name="description" content="A romantic animated proposal made especially for Ahana Biswas (Chiku)." />
+
+  <!-- Google Fonts (graceful serif/sans fallbacks included in CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Fullscreen live sky canvas: stars, shooting stars, petals, cursor stardust, fireworks -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft ambient aurora glow layers -->
+  <div class="aurora aurora-1" aria-hidden="true"></div>
+  <div class="aurora aurora-2" aria-hidden="true"></div>
+  <div class="aurora aurora-3" aria-hidden="true"></div>
+
+  <!-- Top-left monogram & top-right music controller -->
+  <div class="hud" id="hud" aria-hidden="true" hidden inert>
+    <div class="hud-monogram">A &amp; ♥</div>
+    <button class="music-btn" id="music-toggle" type="button" aria-label="Toggle romantic music"
+      title="Play / Pause Music">
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <span class="music-label" id="music-label">Music</span>
+    </button>
+  </div>
+
+  <!-- Right-side chapter indicator dots -->
+  <nav class="chapter-nav" id="chapter-nav" aria-label="Story chapters" hidden inert>
+    <button class="chapter-dot active" data-target="hero" aria-label="Stars"></button>
+    <button class="chapter-dot" data-target="reasons" aria-label="Why You"></button>
+    <button class="chapter-dot" data-target="letter" aria-label="Bengali Note"></button>
+    <button class="chapter-dot" data-target="seven-ways" aria-label="7 Ways"></button>
+    <button class="chapter-dot" data-target="lanterns" aria-label="Wishes"></button>
+    <button class="chapter-dot" data-target="proposal" aria-label="The Question"></button>
+  </nav>
+
+  <!-- ============ CHAPTER 0: SEALED ENVELOPE INTRO ============ -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true"
+    aria-label="Sealed love letter for Ahana Biswas">
+    <div class="intro-inner">
+      <p class="intro-eyebrow" id="intro-eyebrow">A midnight surprise · January 1, 2027</p>
+      <h1 class="intro-to">
+        For <span class="script-accent">Ahana Biswas</span>
+        <span class="intro-nickname">( Chiku )</span>
+      </h1>
+
+      <!-- Live Countdown to Jan 1, 2027 12:00 AM IST -->
+      <div class="countdown-box" id="countdown-box" aria-live="polite">
+        <p class="countdown-label" id="countdown-label">Unlocks at 12:00 AM IST · January 1, 2027</p>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="cd-unit" id="cd-days-wrap" hidden>
+            <span class="cd-val" id="cd-days">00</span>
+            <span class="cd-key">Days</span>
+          </div>
+          <span class="cd-sep" id="cd-days-sep" hidden>:</span>
+          <div class="cd-unit">
+            <span class="cd-val" id="cd-hours">00</span>
+            <span class="cd-key">Hours</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-val" id="cd-mins">00</span>
+            <span class="cd-key">Mins</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-val" id="cd-secs">00</span>
+            <span class="cd-key">Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="envelope-stage locked-wait" id="open-envelope-btn" type="button" aria-disabled="true"
+        aria-label="Locked until January 1, 2027 at 12:00 AM IST">
+        <span class="envelope-shadow"></span>
+        <span class="envelope">
+          <span class="envelope-back"></span>
+          <span class="envelope-letter-peek">
+            <span class="peek-line peek-short"></span>
+            <span class="peek-line"></span>
+            <span class="peek-heart">♥</span>
+          </span>
+          <span class="envelope-left"></span>
+          <span class="envelope-right"></span>
+          <span class="envelope-bottom"></span>
+          <span class="envelope-flap"></span>
+          <span class="wax-seal">
+            <svg viewBox="0 0 64 64" class="wax-seal-svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="sealGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ff8fb1" />
+                  <stop offset="55%" stop-color="#c93664" />
+                  <stop offset="100%" stop-color="#6e1030" />
+                </radialGradient>
+              </defs>
+              <circle cx="32" cy="32" r="28" fill="url(#sealGrad)" />
+              <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(255,226,184,0.6)" stroke-width="1.5"
+                stroke-dasharray="3 2.5" />
+              <path
+                d="M32 45 C32 45 18 35.8 18 26.2 C18 21.5 21.8 18.2 26 18.2 C28.8 18.2 31 19.7 32 22 C33 19.7 35.2 18.2 38 18.2 C42.2 18.2 46 21.5 46 26.2 C46 35.8 32 45 32 45 Z"
+                fill="#ffe9c6" />
+            </svg>
+          </span>
+        </span>
+      </button>
+
+      <p class="intro-cta" id="intro-cta">
+        <span class="sparkle-icon">✦</span>
+        <span id="intro-cta-text">Waiting for 12:00 AM…</span>
+        <span class="sparkle-icon">✦</span>
+      </p>
+      <p class="intro-hint">Best experienced with sound on</p>
+    </div>
+  </div>
+
+  <!-- ============ MAIN STORY ============ -->
+  <main class="story" id="story" hidden inert>
+    <!-- CHAPTER 1: CONSTELLATION HERO -->
+    <section class="section hero-section" id="hero">
+      <div class="constellation-wrap" aria-hidden="true">
+        <svg viewBox="0 0 600 420" class="constellation-svg">
+          <defs>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Heart-shaped constellation path -->
+          <path class="constellation-line"
+            d="M300 365 L195 270 L125 190 L132 115 L198 78 L262 96 L300 148 L338 96 L402 78 L468 115 L475 190 L405 270 Z" />
+          <path class="constellation-line line-secondary"
+            d="M195 270 L300 148 L405 270 M125 190 L262 96 M475 190 L338 96" />
+          <!-- Stars along vertices -->
+          <g class="constellation-stars" filter="url(#glow)">
+            <circle cx="300" cy="365" r="4.5" />
+            <circle cx="195" cy="270" r="3.5" />
+            <circle cx="125" cy="190" r="4" />
+            <circle cx="132" cy="115" r="3" />
+            <circle cx="198" cy="78" r="4.5" />
+            <circle cx="262" cy="96" r="3" />
+            <circle cx="300" cy="148" r="5" />
+            <circle cx="338" cy="96" r="3" />
+            <circle cx="402" cy="78" r="4.5" />
+            <circle cx="468" cy="115" r="3" />
+            <circle cx="475" cy="190" r="4" />
+            <circle cx="405" cy="270" r="3.5" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow reveal">January 1, 2027 · 12:00 AM · A Special Note</p>
+        <p class="hero-lead reveal delay-1">Happy New Year 2027 — out of everyone I know…</p>
+        <h2 class="hero-name reveal delay-2">
+          <span class="name-shimmer">Ahana Biswas</span>
+        </h2>
+        <div class="nickname-pill reveal delay-3">
+          <span>✦</span> My Favorite Person to Talk To · Chiku <span>✦</span>
+        </div>
+        <p class="hero-sub reveal delay-4">
+          Talking to you quietly became the best part of my 2026.<br class="desktop-br" />
+          So at midnight, I wanted to impress you in 7 different ways.
+        </p>
+
+        <div class="hero-actions reveal delay-5">
+          <a href="#reasons" class="btn btn-glass">
+            See Why I Made This
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="scroll-mouse"><i></i></span>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: 6 REASONS / INTERACTIVE 3D FLIP CARDS -->
+    <section class="section reasons-section" id="reasons">
+      <div class="section-header reveal">
+        <p class="eyebrow">Chapter I · Little Things I Notice</p>
+        <h2 class="section-title">Why Talking to <span class="script-inline">Chiku</span> Hits Different</h2>
+        <p class="section-desc">
+          Tap each glowing star card to flip it open — six honest reasons you've been on my mind lately.
+        </p>
+        <div class="star-progress" aria-live="polite">
+          <div class="star-progress-track">
+            <div class="star-progress-fill" id="star-progress-fill"></div>
+          </div>
+          <span id="star-progress-text">0 / 6 stars lit</span>
+        </div>
+      </div>
+
+      <div class="reasons-grid">
+        <!-- Card 1 -->
+        <article class="flip-card reveal" data-card="1" tabindex="0" role="button" aria-pressed="false"
+          aria-label="Flip card: Your Messages">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="card-glare"></div>
+              <span class="card-num">01</span>
+              <div class="card-icon">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M24 6 L27.6 18.4 L40 22 L27.6 25.6 L24 38 L20.4 25.6 L8 22 L20.4 18.4 Z" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <circle cx="37" cy="11" r="2" fill="currentColor" />
+                  <circle cx="11" cy="35" r="1.5" fill="currentColor" />
+                </svg>
+              </div>
+              <h3>Your Notifications</h3>
+              <span class="tap-hint">Tap to reveal ✦</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="bn-text">
+                ফোনের স্ক্রিনে তোমার নামটা ভেসে উঠলেই আমার মনটা এক নিমেষে ভালো হয়ে যায় — যতই ব্যস্ত বা বোরিং দিন হোক
+                না কেন।
+              </p>
+              <span class="back-mark bn-text">✦ একদম সত্যি কথা</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="flip-card reveal delay-1" data-card="2" tabindex="0" role="button" aria-pressed="false"
+          aria-label="Flip card: Your Vibe">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="card-glare"></div>
+              <span class="card-num">02</span>
+              <div class="card-icon">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M18 33 V14 L36 10 V29" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="14" cy="34" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  <circle cx="32" cy="30" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+              </div>
+              <h3>Our Random Jokes</h3>
+              <span class="tap-hint">Tap to reveal ✦</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="bn-text">
+                আমাদের পাগলাটে জোকস, ছোট ছোট গল্প আর সহজ খুনসুটিগুলো সত্যিই আমার পুরো সপ্তাহের সবচেয়ে ভালো সময়।
+              </p>
+              <span class="back-mark bn-text">✦ চিকু ভাইব</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="flip-card reveal delay-2" data-card="3" tabindex="0" role="button" aria-pressed="false"
+          aria-label="Flip card: Your Calm Energy">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="card-glare"></div>
+              <span class="card-num">03</span>
+              <div class="card-icon">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path
+                    d="M24 39 C24 39 9 29 9 18.5 C9 13.5 13 10 17.5 10 C20.7 10 23 11.7 24 14 C25 11.7 27.3 10 30.5 10 C35 10 39 13.5 39 18.5 C39 29 24 39 24 39 Z"
+                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>Your Kind Energy</h3>
+              <span class="tap-hint">Tap to reveal ✦</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="bn-text">
+                তোমার মধ্যে দারুণ একটা শান্ত আর মিষ্টি এনার্জি আছে — তোমার সাথে কথা বলতে ভীষণ সহজ, আপন আর সতেজ লাগে।
+              </p>
+              <span class="back-mark bn-text">✦ ভীষণ সহজ</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="flip-card reveal" data-card="4" tabindex="0" role="button" aria-pressed="false"
+          aria-label="Flip card: Time Flies">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="card-glare"></div>
+              <span class="card-num">04</span>
+              <div class="card-icon">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M28 8 A15 15 0 1 0 40 30 A12 12 0 1 1 28 8 Z" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linejoin="round" />
+                  <circle cx="34" cy="14" r="1.8" fill="currentColor" />
+                </svg>
+              </div>
+              <h3>Time Flies So Fast</h3>
+              <span class="tap-hint">Tap to reveal ✦</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="bn-text">
+                তোমার সাথে চ্যাট করলে মিনিটগুলো কীভাবে যে ঘণ্টায় বদলে যায় বুঝতেই পারি না — পরে পুরোনো কথা পড়লেও মুখে
+                হাসি চলে আসে।
+              </p>
+              <span class="back-mark bn-text">✦ প্রতিটা কথাই</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="flip-card reveal delay-1" data-card="5" tabindex="0" role="button" aria-pressed="false"
+          aria-label="Flip card: Simply You">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="card-glare"></div>
+              <span class="card-num">05</span>
+              <div class="card-icon">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M24 38 V18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M24 22 C18 22 14 17 15 11 C21 12 24 16 24 22 Z" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M24 22 C30 22 34 17 33 11 C27 12 24 16 24 22 Z" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M19 38 H29" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Uniquely You</h3>
+              <span class="tap-hint">Tap to reveal ✦</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="bn-text">
+                আলাদা করে কিছু করার দরকারই পড়ে না — তোমার ভাবনার ধরন আর ছোট ছোট অভ্যাসগুলোই তোমাকে সবার থেকে আলাদা করে।
+              </p>
+              <span class="back-mark bn-text">✦ একদম অনন্য</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="flip-card reveal delay-2" data-card="6" tabindex="0" role="button" aria-pressed="false"
+          aria-label="Flip card: What 2027 Could Be">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="card-glare"></div>
+              <span class="card-num">06</span>
+              <div class="card-icon">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="19" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  <circle cx="29" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+              </div>
+              <h3>What 2027 Could Be</h3>
+              <span class="tap-hint">Tap to reveal ✦</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="bn-text">
+                আরও অনেক হাসি, একদিন কফি আর বিকেলের আড্ডা — আর একে অপরকে আরেকটু ভালো করে জানার সুন্দর একটা শুরু।
+              </p>
+              <span class="back-mark bn-text">✦ নতুন অধ্যায়</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-next reveal">
+        <a href="#letter" class="btn-link">Read my Bengali note for you <span>↓</span></a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: TYPEWRITER LOVE LETTER -->
+    <section class="section letter-section" id="letter">
+      <div class="section-header reveal">
+        <p class="eyebrow">Chapter II · From My Heart</p>
+        <h2 class="section-title">A Letter For You, <span class="script-inline">Ahana</span></h2>
+      </div>
+
+      <div class="letter-card reveal">
+        <div class="letter-corner tl" aria-hidden="true"></div>
+        <div class="letter-corner tr" aria-hidden="true"></div>
+        <div class="letter-corner bl" aria-hidden="true"></div>
+        <div class="letter-corner br" aria-hidden="true"></div>
+
+        <div class="letter-top">
+          <span class="letter-date bn-text" id="letter-date">১ জানুয়ারি ২০২৭ · রাত ১২:০০</span>
+          <button type="button" class="letter-skip bn-text" id="letter-skip">পুরো চিঠি পড়ো</button>
+        </div>
+
+        <div class="letter-body bn-text" id="letter-body" aria-live="polite">
+          <!-- Populated by typewriter JS -->
+        </div>
+
+        <div class="letter-signature" id="letter-signature">
+          <p class="bangla-whisper bn-text">“কথার মাঝে ভালোলাগাটা কবে যে এতটা বেড়ে গেল, বুঝতেই পারিনি।”</p>
+          <p class="sig-line bn-text">নতুন বছরের শুভেচ্ছাসহ,</p>
+          <p class="sig-name bn-text">যে তোমার সাথে কথা বলতে খুব পছন্দ করে ✨</p>
+        </div>
+      </div>
+
+      <div class="section-next reveal">
+        <a href="#seven-ways" class="btn btn-glass bn-text">
+          এবার দেখো ৭টা আলাদা উপায়ে আমার প্রশ্ন
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: 7 DIFFERENT WAYS TO PROPOSE -->
+    <section class="section ways-section" id="seven-ways">
+      <div class="section-header reveal">
+        <p class="eyebrow">Chapter III · 7 Styles, 1 Honest Question</p>
+        <h2 class="section-title">7 Ways to Ask <span class="script-inline">Ahana</span></h2>
+        <p class="section-desc">
+          One proposal felt too ordinary for someone like you — so here are 7 completely different ways.
+          Pick the one that makes you smile the most!
+        </p>
+      </div>
+
+      <div class="ways-container reveal">
+        <!-- Numbered selector pills -->
+        <div class="ways-pills" id="ways-pills" role="tablist" aria-label="প্রপোজালের উপায় বেছে নাও"></div>
+
+        <!-- Active Showcase Card -->
+        <div class="ways-stage" id="ways-stage">
+          <div class="ways-card" id="ways-card">
+            <div class="ways-card-top">
+              <span class="ways-counter bn-text" id="ways-counter">উপায় ০১ / ০৭</span>
+              <span class="ways-emoji" id="ways-emoji" aria-hidden="true">🌹</span>
+            </div>
+            <p class="ways-tag bn-text" id="ways-tag">উপায় ০১ · কবিতার ছন্দে</p>
+            <h3 class="ways-heading bn-text" id="ways-heading">কবিতার ছন্দে</h3>
+            <div class="ways-text" id="ways-text"></div>
+            <p class="ways-note bn-text" id="ways-note"></p>
+
+            <div class="ways-card-actions">
+              <button type="button" class="way-fav-btn" id="way-fav-btn">
+                <span id="way-fav-icon">♡</span>
+                <span id="way-fav-label">This one made me smile</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ways-controls">
+            <button type="button" class="ways-nav-btn" id="ways-prev" aria-label="আগের উপায়">←</button>
+            <div class="ways-progress-bar">
+              <div class="ways-progress-fill" id="ways-progress-fill"></div>
+            </div>
+            <button type="button" class="ways-nav-btn" id="ways-next" aria-label="পরের উপায়">→</button>
+          </div>
+          <p class="ways-fav-summary bn-text" id="ways-fav-summary" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="section-next reveal">
+        <a href="#lanterns" class="btn-link bn-text">আকাশে ২০২৭-এর একটা উইশ ওড়াও <span>↓</span></a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: INTERACTIVE SKY LANTERNS -->
+    <section class="section lanterns-section" id="lanterns">
+      <div class="section-header reveal">
+        <p class="eyebrow">Chapter IV · 2027 Wishes</p>
+        <h2 class="section-title">Release a Wish <span class="script-inline">for 2027</span></h2>
+        <p class="section-desc">
+          Tap anywhere inside the night frame below to float a glowing lantern filled with a promise for our new year.
+        </p>
+      </div>
+
+      <div class="lantern-stage reveal" id="lantern-stage" role="button" tabindex="0"
+        aria-label="Tap to release a wish lantern">
+        <div class="lantern-prompt" id="lantern-prompt">
+          <span class="prompt-glow">✦</span>
+          Tap to light a lantern
+          <span class="prompt-count" id="lantern-count">0 released</span>
+        </div>
+      </div>
+
+      <div class="section-next reveal">
+        <a href="#proposal" class="btn btn-glass">
+          One Last Question Awaits
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: GRAND PROPOSAL -->
+    <section class="section proposal-section" id="proposal">
+      <div class="proposal-glow-bg" aria-hidden="true"></div>
+
+      <div class="proposal-card" id="proposal-card">
+        <!-- Animated SVG Ring Box -->
+        <div class="ring-box-wrap" id="ring-box-wrap" aria-hidden="true">
+          <div class="ring-rays"></div>
+          <svg viewBox="0 0 220 190" class="ring-svg">
+            <defs>
+              <linearGradient id="goldBand" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff0c4" />
+                <stop offset="45%" stop-color="#e7b974" />
+                <stop offset="100%" stop-color="#9e6d32" />
+              </linearGradient>
+              <linearGradient id="diamondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="35%" stop-color="#ffe7f1" />
+                <stop offset="65%" stop-color="#b9ecff" />
+                <stop offset="100%" stop-color="#ffffff" />
+              </linearGradient>
+              <radialGradient id="boxVelvet" cx="50%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="#8b1d45" />
+                <stop offset="65%" stop-color="#480d25" />
+                <stop offset="100%" stop-color="#240512" />
+              </radialGradient>
+              <filter id="diamondGlow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="5" result="b" />
+                <feMerge>
+                  <feMergeNode in="b" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Soft ground shadow -->
+            <ellipse cx="110" cy="168" rx="68" ry="12" fill="rgba(0,0,0,0.45)" />
+
+            <!-- Box Lid (animates open) -->
+            <g class="box-lid">
+              <path d="M52 108 L68 58 Q110 42 152 58 L168 108 Z" fill="url(#boxVelvet)" stroke="#f5d799"
+                stroke-width="1.5" stroke-opacity="0.65" />
+              <path d="M64 104 L76 66 Q110 54 144 66 L156 104 Z" fill="rgba(255,214,226,0.12)" />
+            </g>
+
+            <!-- Velvet Cushion Inside -->
+            <ellipse cx="110" cy="112" rx="48" ry="16" fill="#2c0818" />
+            <ellipse cx="110" cy="112" rx="40" ry="11" fill="#5e1431" />
+
+            <!-- Diamond Ring (rises gently when opened) -->
+            <g class="the-ring">
+              <ellipse cx="110" cy="108" rx="22" ry="26" fill="none" stroke="url(#goldBand)" stroke-width="5.5" />
+              <ellipse cx="110" cy="108" rx="22" ry="26" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <!-- Prongs -->
+              <path d="M100 84 L105 74 M120 84 L115 74" stroke="#f5d799" stroke-width="2" stroke-linecap="round" />
+              <!-- Diamond -->
+              <g class="diamond-gem" filter="url(#diamondGlow)">
+                <polygon points="110,56 96,70 110,84 124,70" fill="url(#diamondGrad)" stroke="rgba(255,255,255,0.9)"
+                  stroke-width="1" />
+                <polygon points="110,56 103,70 110,84" fill="rgba(255,255,255,0.45)" />
+                <polygon points="96,70 110,66 124,70" fill="rgba(255,210,235,0.55)" />
+              </g>
+              <!-- Sparkles -->
+              <path class="sparkle s1" d="M110 38 L112 45 L119 47 L112 49 L110 56 L108 49 L101 47 L108 45 Z"
+                fill="#fff4d6" />
+              <path class="sparkle s2"
+                d="M138 56 L139.4 61 L144.4 62.4 L139.4 63.8 L138 68.8 L136.6 63.8 L131.6 62.4 L136.6 61 Z"
+                fill="#ffd1e3" />
+              <path class="sparkle s3"
+                d="M82 60 L83.2 64.2 L87.4 65.4 L83.2 66.6 L82 70.8 L80.8 66.6 L76.6 65.4 L80.8 64.2 Z"
+                fill="#e0f6ff" />
+            </g>
+
+            <!-- Box Base -->
+            <path d="M46 112 Q110 128 174 112 L166 158 Q110 174 54 158 Z" fill="url(#boxVelvet)" stroke="#f5d799"
+              stroke-width="1.6" stroke-opacity="0.7" />
+            <path d="M46 112 Q110 128 174 112" fill="none" stroke="#f5d799" stroke-width="2" stroke-opacity="0.8" />
+            <!-- Gold Clasp -->
+            <rect x="102" y="121" width="16" height="8" rx="4" fill="url(#goldBand)" />
+          </svg>
+        </div>
+
+        <p class="eyebrow proposal-eyebrow">After 7 Ways of Asking · One Simple Question</p>
+        <h2 class="proposal-title">
+          <span class="proposal-name">Ahana Biswas (Chiku)</span>,
+          <span class="proposal-question">Will You Give Us a Chance?</span>
+        </h2>
+        <p class="proposal-subtitle">
+          No pressure at all — just hoping to turn our favorite talks into a really special 2027.
+        </p>
+
+        <div class="proposal-buttons" id="proposal-arena">
+          <button type="button" class="btn btn-yes" id="yes-btn">
+            <span class="yes-shine"></span>
+            Yes, Let's Try! <span class="yes-heart">♥</span>
+          </button>
+          <button type="button" class="btn btn-no" id="no-btn">
+            No
+          </button>
+        </div>
+        <p class="playful-msg" id="playful-msg" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ CHAPTER 6: CELEBRATION FINALE ============ -->
+  <div class="celebration-overlay" id="celebration-overlay" role="dialog" aria-modal="true"
+    aria-label="She said yes celebration" hidden inert>
+    <div class="celebration-card">
+      <div class="halo-ring" aria-hidden="true"></div>
+      <div class="cele-badge">✦ Happy New Year 2027 ✦</div>
+      <h2 class="cele-title">She Said <span class="script-accent">Yes!</span></h2>
+      <p class="cele-names">Ahana Biswas <span class="cele-nick">(Chiku)</span></p>
+      <p class="cele-message">
+        Thank you for giving us a chance, Chiku! You just made the first minute of 2027 genuinely
+        unforgettable. Here's to great conversations, coffee dates, and seeing how amazing this year can be.
+      </p>
+      <p class="cele-fav-way" id="cele-fav-way" hidden></p>
+      <div class="cele-date-pill" id="cele-date-pill">January 1, 2027 · 12:00 AM · Our New Beginning</div>
+
+      <div class="cele-actions">
+        <button type="button" class="btn btn-yes" id="fireworks-btn">
+          Launch Heart Fireworks ✦
+        </button>
+        <button type="button" class="btn btn-glass" id="hearts-btn">
+          Send a Hug ♥
+        </button>
+        <button type="button" class="btn btn-glass" id="keepsake-btn">
+          Save Keepsake Card
+        </button>
+      </div>
+      <button type="button" class="replay-link" id="replay-btn">
+        ↺ Experience the story again
+      </button>
+    </div>
+  </div>
+
+  <!-- Tiny toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
