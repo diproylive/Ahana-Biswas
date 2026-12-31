@@ -30,8 +30,10 @@ It stays **strictly locked** until **January 1, 2027 at 12:00 AM IST (`UTC+05:30
 ### Chapter 5 — Grand Proposal & Animated Ring Box
 ![Chapter 5: Animated ring box proposal](screenshots/06-proposal-ring.png)
 
-### Chapter 6 — Celebration Finale & Keepsake Card
-![Chapter 6: She Said Yes celebration overlay](screenshots/07-celebration.png)
+### Chapter 6 — Celebration Finale, Keepsake Card & 7 Way Game Play
+![Chapter 6: She Said Yes celebration overlay with 7 Way Game Play with Propose link](screenshots/07-celebration.png)
+
+- **7 Way Game Play with Propose:** [https://propose-black-eight.vercel.app/](https://propose-black-eight.vercel.app/) (linked directly from the `Play 7 Way Game ↗` button inside the celebration card).
 
 ---
 
