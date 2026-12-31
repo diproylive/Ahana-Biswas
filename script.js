@@ -1125,7 +1125,9 @@
 
   function renderFullLetter() {
     clearTimeout(typeTimer);
+    letterStarted = true;
     letterDone = true;
+    letterObserver.disconnect();
     letterBody.innerHTML = '';
     letterParagraphs.forEach((text) => {
       const p = document.createElement('p');
@@ -1137,7 +1139,7 @@
   }
 
   function startTypewriter() {
-    if (letterStarted) return;
+    if (letterStarted || letterDone) return;
     letterStarted = true;
     letterBody.innerHTML = '';
 
